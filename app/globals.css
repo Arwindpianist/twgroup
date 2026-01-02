@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 220 50% 25%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 25% 95%;
+    --secondary-foreground: 220 50% 25%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 50% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 220 50% 25%;
+    --radius: 0.5rem;
+    /* Brand Colors */
+    --brand-navy: 220 55% 22%;
+    --brand-navy-foreground: 0 0% 100%;
+    --brand-navy-light: 220 55% 35%;
+    --brand-navy-dark: 220 55% 15%;
+    --brand-blue: 210 95% 48%;
+    --brand-blue-foreground: 0 0% 100%;
+    --brand-blue-light: 210 95% 60%;
+    --brand-blue-dark: 210 95% 35%;
+    --brand-teal: 184 71% 47%; /* #23bfcb - Primary brand teal */
+    --brand-teal-foreground: 0 0% 0%;
+    --brand-teal-light: 184 71% 60%;
+    --brand-teal-dark: 184 71% 35%;
+    --brand-teal-50: 184 71% 95%;
+    --brand-teal-100: 184 71% 90%;
+    --brand-teal-200: 184 71% 80%;
+    --brand-yellow: 63 72% 61%; /* #dbe353 - Brand yellow/lime */
+    --brand-yellow-foreground: 0 0% 0%;
+    --brand-yellow-light: 63 72% 75%;
+    --brand-yellow-dark: 63 72% 45%;
+    --brand-yellow-50: 63 72% 95%;
+    --brand-yellow-100: 63 72% 90%;
+    --brand-yellow-200: 63 72% 80%;
+    --brand-neutral: 210 15% 97%;
+    --brand-neutral-foreground: 220 50% 25%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+    /* Brand Colors for Dark Mode */
+    --brand-navy: 220 55% 22%;
+    --brand-navy-foreground: 0 0% 100%;
+    --brand-blue: 210 95% 48%;
+    --brand-blue-foreground: 0 0% 100%;
+    --brand-teal: 185 70% 47%; /* #23bfcb - Primary brand teal */
+    --brand-teal-foreground: 0 0% 0%;
+    --brand-yellow: 65 70% 61%; /* #dbe353 - Brand yellow/lime */
+    --brand-yellow-foreground: 0 0% 0%;
+    --brand-neutral: 217.2 32.6% 10%;
+    --brand-neutral-foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  /* Smooth, responsive button interactions */
+  .btn-interactive {
+    @apply transition-all duration-150 ease-out;
+    @apply hover:scale-105 active:scale-95;
+    @apply focus-visible:ring-2 focus-visible:ring-offset-2;
+  }
+  
+  /* Ripple effect for buttons */
+  .ripple {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .ripple::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+  
+  .ripple:active::after {
+    width: 300px;
+    height: 300px;
+  }
+  
+  /* Touch-friendly tap highlight */
+  @media (hover: none) and (pointer: coarse) {
+    button, a, [role="button"] {
+      -webkit-tap-highlight-color: rgba(35, 191, 203, 0.2);
+      tap-highlight-color: rgba(35, 191, 203, 0.2);
+    }
+  }
+}
